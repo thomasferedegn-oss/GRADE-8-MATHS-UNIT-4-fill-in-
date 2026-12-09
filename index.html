@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 8 Mathematics Unit 4: Similarity of Figures - Interactive Quiz</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #e5edff 50%, #f8fafc 100%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .option-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.15);
+    }
+    .pulse-ring {
+      animation: pulseRing 2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+    /* Custom scrollbar for question navigator */
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 glass-card border-b border-indigo-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-lg shadow-md">
+          G8
+        </div>
+        <div>
+          <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Grade 8 Mathematics • Unit 4</h1>
+          <p class="text-xs text-slate-500 font-medium">Similarity of Figures (All 111 Exercises)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Narrator Toggle & Status -->
+        <button id="narratorToggleBtn" onclick="toggleNarrator()" title="Toggle British Female Narrator"
+          class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">
+          <span id="narratorIcon">🔊</span>
+          <span class="hidden sm:inline" id="narratorStatusText">British Narrator: ON</span>
+        </button>
+
+        <!-- Teacher Dashboard Button -->
+        <button onclick="openTeacherDashboard()"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-white hover:bg-slate-700 shadow-sm transition">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Teacher Dashboard</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- Toast / Inline Notification Banner -->
+    <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 transition-all">
+      <span id="toastIcon" class="text-lg">ℹ️</span>
+      <p id="toastMessage" class="text-sm font-medium"></p>
+    </div>
+
+    <!-- SCREEN 1: WELCOME & IDENTIFICATION -->
+    <section id="welcomeScreen" class="glass-card rounded-3xl shadow-xl p-6 sm:p-10 border border-indigo-100">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700 mb-4">
+          Interactive Assessment • Bilingual Support
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+          Similarity of Figures Mastery Quiz
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Complete all <strong>111 questions</strong> covering Sections A through G. Select the matching option buttons for instant, irreversible grading with detailed explanations in both <strong>English</strong> and <strong>Amharic (አማርኛ)</strong>.
+        </p>
+      </div>
+
+      <!-- Feature Highlights -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 flex items-start gap-3">
+          <div class="p-2 rounded-xl bg-indigo-600 text-white font-bold text-sm">⚡</div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Instant Irreversible Check</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Locks your answer immediately & highlights the right choice.</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 flex items-start gap-3">
+          <div class="p-2 rounded-xl bg-emerald-600 text-white font-bold text-sm">🌍</div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">English & Amharic</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Clear bilingual explanations for every single item.</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100 flex items-start gap-3">
+          <div class="p-2 rounded-xl bg-amber-500 text-white font-bold text-sm">🇬🇧</div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">British Voice Narrator</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Dedicated British female narrator reads questions aloud.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Identification Form -->
+      <div class="bg-slate-50 rounded-2xl p-5 sm:p-7 border border-slate-200 max-w-xl mx-auto">
+        <h3 class="font-bold text-slate-900 text-lg mb-4 flex items-center gap-2">
+          <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          Student Identification
+        </h3>
+
+        <div class="space-y-4">
+          <div>
+            <label for="studentNameInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Full Name <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="studentNameInput" placeholder="e.g., Abebe Bikila"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm sm:text-base" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="studentIdInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                ID Number <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="studentIdInput" placeholder="e.g., G8-2026-042"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm sm:text-base" />
+            </div>
+            <div>
+              <label for="studentSectionInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Grade / Section (Optional)
+              </label>
+              <input type="text" id="studentSectionInput" placeholder="e.g., Grade 8B"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm sm:text-base" />
+            </div>
+          </div>
+
+          <div id="idErrorMsg" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+            Please enter both your Full Name and ID Number before starting the quiz.
+          </div>
+
+          <button id="startQuizBtn" onclick="startQuiz()"
+            class="w-full mt-2 py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-base sm:text-lg shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition transform active:scale-[0.99]">
+            <span>Start Quiz (111 Questions)</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE QUIZ INTERFACE -->
+    <section id="quizScreen" class="hidden space-y-5">
+      <!-- Top Student & Live Score Strip -->
+      <div class="glass-card rounded-2xl p-4 shadow-sm border border-indigo-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm" id="studentInitials">
+            ST
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-900" id="displayStudentName">Student Name</p>
+            <p class="text-xs text-slate-500">ID: <span id="displayStudentId" class="font-semibold text-slate-700">000</span></p>
+          </div>
+        </div>
+
+        <!-- Live Score & Section Filter -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <select id="sectionJumpSelect" onchange="jumpToSection(this.value)"
+            class="text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="0">Section A: Basic Concepts (Q1–10)</option>
+            <option value="10">Section B: Similar Polygons (Q11–30)</option>
+            <option value="30">Section C: Similar Triangles (Q31–45)</option>
+            <option value="45">Section D: Similarity Tests (Q46–60)</option>
+            <option value="60">Section E: Proportional Sides (Q61–76)</option>
+            <option value="76">Section F: Perimeter & Area (Q77–96)</option>
+            <option value="96">Section G: Mixed Review (Q97–111)</option>
+          </select>
+
+          <div class="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold">
+            Score: <span id="liveScoreDisplay">0</span> / 111
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="glass-card rounded-2xl p-4 shadow-sm border border-indigo-100">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-2">
+          <span id="sectionBadge" class="text-indigo-600 uppercase tracking-wider">A. Basic Concepts and Terminology</span>
+          <span>Answered: <span id="answeredCountDisplay">0</span> / 111 (<span id="progressPercentDisplay">0%</span>)</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl border border-indigo-100 relative overflow-hidden">
+        <!-- Question Header -->
+        <div class="flex items-start justify-between gap-4 mb-5">
+          <div class="flex items-center gap-2.5">
+            <span id="questionNumberPill" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white font-extrabold text-sm shadow-sm">
+              Question 1 of 111
+            </span>
+            <span id="lockStatusBadge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
+              🔒 Locked
+            </span>
+          </div>
+
+          <!-- Speak Question Button (British Narrator) -->
+          <button onclick="speakCurrentQuestion()" title="Listen to British Narrator"
+            class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-xs font-bold transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <span>Read Aloud</span>
+          </button>
+        </div>
+
+        <!-- Question Prompt -->
+        <div class="mb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Match the correct completion for the blank(s):</p>
+          <h3 id="questionText" class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug">
+            Loading question...
+          </h3>
+        </div>
+
+        <!-- Matching Clickable Option Buttons -->
+        <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+          <!-- Buttons dynamically injected here -->
+        </div>
+
+        <!-- Instant Feedback & Bilingual Explanation Box -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-5 border-2 transition-all duration-300">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span id="feedbackIcon" class="text-2xl">✅</span>
+              <div>
+                <h4 id="feedbackTitle" class="font-extrabold text-base sm:text-lg">Correct!</h4>
+                <p id="feedbackSubtitle" class="text-xs font-semibold opacity-90">Answer locked and recorded.</p>
+              </div>
+            </div>
+            <button onclick="speakExplanation()"
+              class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-800 text-xs font-bold border border-slate-200 shadow-sm flex items-center gap-1 transition">
+              <span>🔊 Hear Explanation</span>
+            </button>
+          </div>
+
+          <div class="space-y-3 pt-3 border-t border-black/10 text-sm">
+            <div class="bg-white/85 rounded-xl p-3.5 border border-slate-200/70">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded mb-1">
+                English Explanation
+              </span>
+              <p id="explanationEn" class="text-slate-800 leading-relaxed font-medium"></p>
+            </div>
+            <div class="bg-white/85 rounded-xl p-3.5 border border-slate-200/70">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded mb-1">
+                የአማርኛ ማብራሪያ (Amharic Explanation)
+              </span>
+              <p id="explanationAm" class="text-slate-800 leading-relaxed font-medium"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Controls: Back, Jump/Skip, Next, Submit -->
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button id="prevBtn" onclick="prevQuestion()"
+            class="px-5 py-3 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Back</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Jump to Next Unanswered Button -->
+            <button id="jumpUnansweredBtn" onclick="jumpToNextUnanswered()"
+              class="px-4 py-3 rounded-xl font-bold text-xs sm:text-sm bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 flex items-center gap-1.5 transition"
+              title="Skip ahead to the next unanswered question">
+              <span>Jump Next Unanswered</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <!-- Next / Skip Button -->
+            <button id="nextBtn" onclick="nextQuestion()"
+              class="px-5 py-3 rounded-xl font-bold text-sm bg-indigo-600 text-white hover:bg-indigo-700 shadow-md shadow-indigo-500/20 flex items-center gap-2 transition">
+              <span id="nextBtnLabel">Skip / Next</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <!-- Submit Quiz Button -->
+            <button id="submitQuizBtn" onclick="openSubmitConfirmModal()"
+              class="px-5 py-3 rounded-xl font-extrabold text-sm bg-emerald-600 text-white hover:bg-emerald-700 shadow-md shadow-emerald-500/25 flex items-center gap-2 transition">
+              <span>Submit Quiz</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Question Palette Navigator -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm border border-indigo-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Question Navigator (1 – 111)</h4>
+          <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Correct</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Incorrect</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span> Current</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Unanswered</span>
+          </div>
+        </div>
+        <div id="questionGrid" class="grid grid-cols-10 sm:grid-cols-15 md:grid-cols-20 gap-1.5 max-h-40 overflow-y-auto custom-scroll p-1">
+          <!-- Question pills injected here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: FINAL RESULTS & EMAIL SUBMISSION -->
+    <section id="resultsScreen" class="hidden glass-card rounded-3xl p-6 sm:p-10 shadow-xl border border-indigo-100">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <div id="gradeMedal" class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-4xl shadow-lg mb-4">
+          🏆
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Assessment Completed!</h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Great work, <strong id="resStudentName" class="text-slate-900">Student</strong> (ID: <strong id="resStudentId" class="text-slate-900">000</strong>). Your official score report is ready.
+        </p>
+      </div>
+
+      <!-- Score Summary Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 text-center">
+          <p class="text-xs font-bold uppercase text-indigo-600">Total Score</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1"><span id="resScore">0</span><span class="text-base text-slate-500">/111</span></p>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-center">
+          <p class="text-xs font-bold uppercase text-emerald-600">Percentage</p>
+          <p id="resPercent" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0%</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100 text-center">
+          <p class="text-xs font-bold uppercase text-amber-600">Grade Level</p>
+          <p id="resGradeLetter" class="text-2xl sm:text-3xl font-extrabold text-amber-700 mt-1">A</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-100 text-center">
+          <p class="text-xs font-bold uppercase text-rose-600">Missed / Blank</p>
+          <p id="resIncorrect" class="text-2xl sm:text-3xl font-extrabold text-rose-700 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Section-by-Section Performance Breakdown -->
+      <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 mb-8">
+        <h3 class="font-bold text-slate-900 text-base mb-4">Section Performance Breakdown</h3>
+        <div id="sectionBreakdownList" class="space-y-3">
+          <!-- Section bars injected here -->
+        </div>
+      </div>
+
+      <!-- Action Buttons: Send Email to Teacher, Copy Report, Teacher Dashboard, Review Answers -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <button onclick="sendScoreViaEmail()"
+          class="py-4 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>Email Score to mesayferedegn2@gmail.com</span>
+        </button>
+
+        <button onclick="copyResultSummary()"
+          class="py-4 px-5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span>Copy Score Report to Clipboard</span>
+        </button>
+
+        <button onclick="reviewQuizAnswers()"
+          class="py-3.5 px-5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-sm flex items-center justify-center gap-2 transition">
+          <span>🔍 Review All Questions & Explanations</span>
+        </button>
+
+        <button onclick="openTeacherDashboard()"
+          class="py-3.5 px-5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-sm flex items-center justify-center gap-2 transition">
+          <span>📊 Open Teacher Results Dashboard</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CUSTOM MODAL: SUBMIT CONFIRMATION (Replaces native confirm()) -->
+  <div id="submitConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4">
+        📝
+      </div>
+      <h3 class="text-xl font-extrabold text-slate-900 mb-2">Submit Your Quiz?</h3>
+      <p id="submitConfirmText" class="text-sm text-slate-600 leading-relaxed mb-6">
+        Are you ready to submit your final answers and generate your official score report?
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button onclick="closeSubmitConfirmModal()"
+          class="px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          Continue Quiz
+        </button>
+        <button onclick="finalizeQuizSubmission()"
+          class="px-5 py-2.5 rounded-xl font-bold text-sm bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition">
+          Yes, Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM MODAL: TEACHER RESULTS DASHBOARD -->
+  <div id="teacherDashboardModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">📊</span>
+          <div>
+            <h3 class="font-extrabold text-lg">Teacher Notification & Results Dashboard</h3>
+            <p class="text-xs text-slate-300">Recipient Email: <span class="text-amber-300 font-semibold">mesayferedegn2@gmail.com</span></p>
+          </div>
+        </div>
+        <button onclick="closeTeacherDashboard()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Dashboard Summary Stats -->
+      <div class="p-6 overflow-y-auto custom-scroll space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
+            <p class="text-xs font-bold uppercase text-indigo-600">Total Submissions</p>
+            <p id="tdTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+            <p class="text-xs font-bold uppercase text-emerald-600">Class Average</p>
+            <p id="tdClassAverage" class="text-2xl font-extrabold text-emerald-700 mt-1">0%</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100">
+            <p class="text-xs font-bold uppercase text-amber-600">Highest Score</p>
+            <p id="tdHighestScore" class="text-2xl font-extrabold text-amber-700 mt-1">0 / 111</p>
+          </div>
+        </div>
+
+        <!-- Student Records Table -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 text-xs uppercase font-bold border-b border-slate-200">
+                  <th class="py-3 px-4">Student Name</th>
+                  <th class="py-3 px-4">ID Number</th>
+                  <th class="py-3 px-4">Section</th>
+                  <th class="py-3 px-4">Score</th>
+                  <th class="py-3 px-4">Percentage</th>
+                  <th class="py-3 px-4">Date & Time</th>
+                  <th class="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody" class="divide-y divide-slate-200 text-sm">
+                <!-- Rows dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="exportAllResultsCSV()"
+          class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
+          ⬇️ Download CSV Report
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="emailAllDashboardRecords()"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition">
+            ✉️ Email All Records to mesayferedegn2@gmail.com
+          </button>
+          <button onclick="closeTeacherDashboard()"
+            class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // COMPLETE DATASET OF ALL 111 QUESTIONS FROM GRADE 8 MATHEMATICS UNIT 4 PDF
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      // SECTION A: Basic Concepts and Terminology (1 - 10)
+      {
+        id: 1,
+        section: "A. Basic Concepts and Terminology",
+        q: "Two figures are similar when they have the same __________, but they do not necessarily have the same __________.",
+        options: ["shape ; size", "size ; angles", "area ; perimeter", "color ; orientation"],
+        answer: 0,
+        en: "Similar figures have the exact same shape (proportional sides and congruent corresponding angles) even if their sizes differ.",
+        am: "ተመሳሳይ ምስሎች (Similar figures) አንድ ዓይነት ቅርፅ (shape) ያላቸው ሲሆኑ መጠናቸው (size) ግን የግድ እኩል ላይሆን ይችላል።"
+      },
+      {
+        id: 2,
+        section: "A. Basic Concepts and Terminology",
+        q: "An exact scale model of a geometric figure has the same __________ as the original figure.",
+        options: ["shape", "perimeter", "area", "volume"],
+        answer: 0,
+        en: "A scale model enlarges or reduces dimensions proportionally, preserving the original geometric shape.",
+        am: "የአንድ ጂኦሜትሪክ ምስል ትክክለኛ ስኬል ሞዴል ከዋናው ምስል ጋር አንድ ዓይነት ቅርፅ (shape) አለው።"
+      },
+      {
+        id: 3,
+        section: "A. Basic Concepts and Terminology",
+        q: "The mathematical symbol used to mean \"is similar to\" is __________.",
+        options: ["~", "≅", "=", "∥"],
+        answer: 0,
+        en: "The tilde symbol (~) denotes similarity between geometric figures, whereas ≅ denotes congruence.",
+        am: "በሒሳብ ውስጥ \"ተመሳሳይ ነው\" (is similar to) የሚለውን ለመግለጽ የምንጠቀምበት ምልክት (~) ነው።"
+      },
+      {
+        id: 4,
+        section: "A. Basic Concepts and Terminology",
+        q: "Two geometric figures that have exactly the same shape and size are called __________ figures.",
+        options: ["congruent", "similar", "proportional", "equilateral"],
+        answer: 0,
+        en: "Figures with identical shape and identical size are congruent (≅).",
+        am: "ፍፁም አንድ ዓይነት ቅርፅ እና መጠን ያላቸው ሁለት ጂኦሜትሪክ ምስሎች ጉባኤ (congruent) ምስሎች ይባላሉ።"
+      },
+      {
+        id: 5,
+        section: "A. Basic Concepts and Terminology",
+        q: "Every pair of congruent figures is also __________.",
+        options: ["similar", "equilateral", "perpendicular", "parallel"],
+        answer: 0,
+        en: "Congruent figures have the same shape and a scale factor of 1, which satisfies all conditions of similarity.",
+        am: "ማንኛውም ጥንድ ጉባኤ (congruent) ምስሎች አንድ ዓይነት ቅርፅ ስላላቸው ሁልጊዜም ተመሳሳይ (similar) ናቸው።"
+      },
+      {
+        id: 6,
+        section: "A. Basic Concepts and Terminology",
+        q: "Two congruent polygons have a constant of proportionality equal to __________.",
+        options: ["1", "0", "2", "1/2"],
+        answer: 0,
+        en: "Because corresponding sides of congruent polygons are equal in length, their ratio (constant of proportionality) is 1.",
+        am: "ሁለት ጉባኤ (congruent) ባለብዙ ጎኖች ተጓዳኝ ጎኖቻቸው እኩል ስለሆኑ የንፅፅር ቋሚያቸው (constant of proportionality) 1 ነው።"
+      },
+      {
+        id: 7,
+        section: "A. Basic Concepts and Terminology",
+        q: "The ratio of two corresponding sides of similar polygons is called the __________ factor.",
+        options: ["scale", "prime", "common", "conversion"],
+        answer: 0,
+        en: "The ratio comparing corresponding side lengths of similar figures is called the scale factor (or constant of proportionality).",
+        am: "የሁለት ተመሳሳይ ባለብዙ ጎኖች ተጓዳኝ ጎኖች ንፅፅር ስኬል ፋክተር (scale factor) ይባላል።"
+      },
+      {
+        id: 8,
+        section: "A. Basic Concepts and Terminology",
+        q: "The constant of proportionality is commonly represented by the letter __________.",
+        options: ["k", "p", "a", "θ"],
+        answer: 0,
+        en: "In similarity geometry, the letter k is standardly used to denote the scale factor or constant of proportionality.",
+        am: "የንፅፅር ቋሚ (constant of proportionality) በተለምዶ በእንግሊዝኛው ፊደል k ይወከላል።"
+      },
+      {
+        id: 9,
+        section: "A. Basic Concepts and Terminology",
+        q: "Similarity compares both the shape and the __________ of geometric figures.",
+        options: ["size (or proportions)", "color", "position", "weight"],
+        answer: 0,
+        en: "Similarity examines whether figures share the exact same shape and compares their relative sizes via proportions.",
+        am: "ተመሳሳይነት (Similarity) የጂኦሜትሪክ ምስሎችን ቅርፅ (shape) እና መጠን/ተመጣጣኝነት (size) ያነፃፅራል።"
+      },
+      {
+        id: 10,
+        section: "A. Basic Concepts and Terminology",
+        q: "A one-to-one correspondence between the vertices of two polygons matches each vertex of one polygon with exactly __________ vertex of the other polygon.",
+        options: ["one", "two", "three", "zero"],
+        answer: 0,
+        en: "In a one-to-one correspondence, every single vertex pairs uniquely with exactly one corresponding vertex in the other figure.",
+        am: "በሁለት ባለብዙ ጎኖች ጫፎች መካከል ያለ አንድ-ለአንድ ተዛምዶ የአንዱን ምስል እያንዳንዱን ጫፍ ከሌላኛው ምስል ትክክለኛ አንድ (one) ጫፍ ጋር ብቻ ያዛምዳል።"
+      },
+
+      // SECTION B: Similar Polygons (11 - 30)
+      {
+        id: 11,
+        section: "B. Similar Polygons",
+        q: "Two polygons are similar if their corresponding angles are __________ and their corresponding sides are __________.",
+        options: ["congruent ; proportional", "proportional ; congruent", "equal ; parallel", "supplementary ; equal"],
+        answer: 0,
+        en: "The two fundamental conditions for polygon similarity are: (1) corresponding angles are congruent, and (2) corresponding sides are proportional.",
+        am: "ሁለት ባለብዙ ጎኖች ተመሳሳይ የሚሆኑት ተጓዳኝ ማዕዘኖቻቸው ጉባኤ (congruent) እና ተጓዳኝ ጎኖቻቸው ተመጣጣኝ (proportional) ሲሆኑ ነው።"
+      },
+      {
+        id: 12,
+        section: "B. Similar Polygons",
+        q: "If ABCD ~ EFGH, then ∠A ≅ __________, ∠B ≅ __________, ∠C ≅ __________, and ∠D ≅ __________.",
+        options: ["∠E, ∠F, ∠G, ∠H", "∠H, ∠G, ∠F, ∠E", "∠F, ∠E, ∠H, ∠G", "∠E, ∠G, ∠F, ∠H"],
+        answer: 0,
+        en: "The order of letters in ABCD ~ EFGH indicates that A↔E, B↔F, C↔G, and D↔H.",
+        am: "ABCD ~ EFGH ከሆነ የፊደላቱ ቅደም ተከተል መሰረት ∠A ≅ ∠E, ∠B ≅ ∠F, ∠C ≅ ∠G እና ∠D ≅ ∠H ይሆናሉ።"
+      },
+      {
+        id: 13,
+        section: "B. Similar Polygons",
+        q: "If ABCD ~ EFGH, then the ratio AB/EF is equal to __________/FG.",
+        options: ["BC", "CD", "AD", "AC"],
+        answer: 0,
+        en: "Since B corresponds to F and C corresponds to G, side BC corresponds to side FG.",
+        am: "ABCD ~ EFGH ስለሆነ ጎን BC ከጎን FG ጋር ይዛመዳል፤ ስለዚህ AB/EF = BC/FG ነው።"
+      },
+      {
+        id: 14,
+        section: "B. Similar Polygons",
+        q: "For similar polygons ABCD and EFGH, the ratio BC/FG is equal to __________/GH.",
+        options: ["CD", "AB", "DA", "BD"],
+        answer: 0,
+        en: "Vertex C matches G and D matches H, so corresponding side CD pairs with GH.",
+        am: "ለተመሳሳይ ባለብዙ ጎኖች ABCD እና EFGH፣ ጎን CD ከጎን GH ጋር ተጓዳኝ ስለሆነ BC/FG = CD/GH ይሆናል።"
+      },
+      {
+        id: 15,
+        section: "B. Similar Polygons",
+        q: "For similar polygons ABCD and EFGH, all ratios of corresponding side lengths have the same value, __________.",
+        options: ["k (the scale factor)", "0", "90°", "180°"],
+        answer: 0,
+        en: "All corresponding side ratios equal the same constant of proportionality, k.",
+        am: "ለተመሳሳይ ባለብዙ ጎኖች ABCD እና EFGH ሁሉም የተጓዳኝ ጎኖች ንፅፅሮች እኩል ዋጋ አላቸው፤ እሱም የንፅፅር ቋሚ k (scale factor) ነው።"
+      },
+      {
+        id: 16,
+        section: "B. Similar Polygons",
+        q: "Any two __________ triangles are always similar.",
+        options: ["equilateral", "isosceles", "right-angled", "scalene"],
+        answer: 0,
+        en: "Every equilateral triangle has three 60° angles, so any two equilateral triangles are always similar by AA.",
+        am: "ማንኛውም ሁለት እኩል ጎን ሶስት ማዕዘኖች (equilateral triangles) ሁሉም ማዕዘኖቻቸው 60° ስለሆኑ ሁልጊዜም ተመሳሳይ ናቸው።"
+      },
+      {
+        id: 17,
+        section: "B. Similar Polygons",
+        q: "Any two __________ are always similar, regardless of their side lengths.",
+        options: ["squares", "rectangles", "rhombuses", "parallelograms"],
+        answer: 0,
+        en: "All squares have four 90° angles and four equal sides, guaranteeing proportional sides and congruent angles.",
+        am: "ማንኛውም ሁለት ካሬዎች (squares) የጎናቸው ርዝመት ምንም ይሁን ምን ሁሉም ማዕዘኖቻቸው 90° እና ጎኖቻቸው እኩል ስለሆኑ ሁልጊዜም ተመሳሳይ ናቸው።"
+      },
+      {
+        id: 18,
+        section: "B. Similar Polygons",
+        q: "A rectangle and a square are not necessarily similar because their corresponding side lengths may not be __________.",
+        options: ["proportional", "congruent", "parallel", "perpendicular"],
+        answer: 0,
+        en: "Both have 90° angles, but a rectangle's length-to-width ratio can differ from a square's 1:1 ratio.",
+        am: "ሬክታንግል እና ካሬ ሁሉም ማዕዘኖቻቸው 90° ቢሆኑም ተጓዳኝ ጎኖቻቸው ተመጣጣኝ (proportional) ላይሆኑ ስለሚችሉ የግድ ተመሳሳይ አይደሉም።"
+      },
+      {
+        id: 19,
+        section: "B. Similar Polygons",
+        q: "A square and a rhombus are not necessarily similar because their corresponding __________ may not be congruent.",
+        options: ["angles", "sides", "diagonals", "perimeters"],
+        answer: 0,
+        en: "Both have four equal sides (so sides are proportional), but a rhombus need not have 90° angles like a square.",
+        am: "ካሬ እና ሮምበስ ጎኖቻቸው ተመጣጣኝ ቢሆኑም ተጓዳኝ ማዕዘኖቻቸው (angles) ጉባኤ ላይሆኑ ስለሚችሉ የግድ ተመሳሳይ አይደሉም።"
+      },
+      {
+        id: 20,
+        section: "B. Similar Polygons",
+        q: "Two rectangles are similar only when their corresponding side lengths are __________.",
+        options: ["proportional", "equal", "perpendicular", "added"],
+        answer: 0,
+        en: "All rectangles already have congruent 90° angles, so similarity depends strictly on proportional side lengths.",
+        am: "ሁለት ሬክታንግሎች ተመሳሳይ የሚሆኑት ተጓዳኝ ጎኖቻቸው ተመጣጣኝ (proportional) ሲሆኑ ብቻ ነው።"
+      },
+      {
+        id: 21,
+        section: "B. Similar Polygons",
+        q: "If two similar polygons have corresponding side lengths 6 cm and 9 cm, the scale factor from the first to the second is __________.",
+        options: ["3/2 (or 1.5)", "2/3", "3", "6"],
+        answer: 0,
+        en: "Scale factor from first to second = Second / First = 9 / 6 = 3/2 (or 1.5).",
+        am: "ከመጀመሪያው ወደ ሁለተኛው ያለው ስኬል ፋክተር = 9 / 6 = 3/2 (ወይም 1.5) ነው።"
+      },
+      {
+        id: 22,
+        section: "B. Similar Polygons",
+        q: "If a side of one polygon is 4 cm and its corresponding side in a similar polygon is 12 cm, the scale factor from the first polygon to the second is __________.",
+        options: ["3", "1/3", "8", "48"],
+        answer: 0,
+        en: "Scale factor from first to second = 12 cm / 4 cm = 3.",
+        am: "ከመጀመሪያው ባለብዙ ጎን ወደ ሁለተኛው ያለው ስኬል ፋክተር = 12 / 4 = 3 ነው።"
+      },
+      {
+        id: 23,
+        section: "B. Similar Polygons",
+        q: "If the scale factor from Figure A to Figure B is 3, each side length of Figure B is __________ times the corresponding side length of Figure A.",
+        options: ["3", "1/3", "6", "9"],
+        answer: 0,
+        en: "A scale factor of 3 means every dimension of Figure B is multiplied by 3 relative to Figure A.",
+        am: "ከምስል A ወደ ምስል B ያለው ስኬል ፋክተር 3 ከሆነ፣ የምስል B እያንዳንዱ ጎን የምስል A ተጓዳኝ ጎን 3 እጥፍ ይሆናል።"
+      },
+      {
+        id: 24,
+        section: "B. Similar Polygons",
+        q: "If two similar quadrilaterals have corresponding sides 2 cm and 3 cm, 5 cm and x cm, then x = __________ cm.",
+        options: ["7.5", "6", "10", "3.33"],
+        answer: 0,
+        en: "Set up the proportion: 2/3 = 5/x → 2x = 15 → x = 7.5 cm.",
+        am: "ተመጣጣኝነቱን ስንሰራ፡ 2/3 = 5/x → 2x = 15 → x = 7.5 ሴ.ሜ ይሆናል።"
+      },
+      {
+        id: 25,
+        section: "B. Similar Polygons",
+        q: "A quadrilateral has side lengths 2 cm, 5 cm, 6 cm, and 8 cm. If the corresponding shortest side of a similar quadrilateral is 3 cm, the scale factor is __________.",
+        options: ["3/2 (or 1.5)", "2/3", "1", "6"],
+        answer: 0,
+        en: "The shortest side is 2 cm, corresponding to 3 cm. Scale factor = 3 / 2 = 1.5.",
+        am: "በጣም አጭሩ ጎን 2 ሴ.ሜ ከ 3 ሴ.ሜ ጋር ስለሚዛመድ ስኬል ፋክተሩ = 3/2 (ወይም 1.5) ነው።"
+      },
+      {
+        id: 26,
+        section: "B. Similar Polygons",
+        q: "Using the scale factor in the previous item (1.5), the side corresponding to 5 cm is __________ cm.",
+        options: ["7.5", "6.5", "10", "3.33"],
+        answer: 0,
+        en: "Multiply 5 cm by the scale factor 1.5: 5 × 1.5 = 7.5 cm.",
+        am: "5 ሴ.ሜ በስኬል ፋክተር 1.5 ስናባዛ፡ 5 × 1.5 = 7.5 ሴ.ሜ ይሆናል።"
+      },
+      {
+        id: 27,
+        section: "B. Similar Polygons",
+        q: "Using the same scale factor (1.5), the side corresponding to 6 cm is __________ cm.",
+        options: ["9", "8", "12", "4"],
+        answer: 0,
+        en: "Multiply 6 cm by the scale factor 1.5: 6 × 1.5 = 9 cm.",
+        am: "6 ሴ.ሜ በስኬል ፋክተር 1.5 ስናባዛ፡ 6 × 1.5 = 9 ሴ.ሜ ይሆናል።"
+      },
+      {
+        id: 28,
+        section: "B. Similar Polygons",
+        q: "Using the same scale factor (1.5), the side corresponding to 8 cm is __________ cm.",
+        options: ["12", "10", "16", "9.5"],
+        answer: 0,
+        en: "Multiply 8 cm by the scale factor 1.5: 8 × 1.5 = 12 cm.",
+        am: "8 ሴ.ሜ በስኬል ፋክተር 1.5 ስናባዛ፡ 8 × 1.5 = 12 ሴ.ሜ ይሆናል።"
+      },
+      {
+        id: 29,
+        section: "B. Similar Polygons",
+        q: "Two polygons are not similar if their corresponding angles are not __________ or their corresponding sides are not __________.",
+        options: ["congruent ; proportional", "equal ; parallel", "acute ; equal", "supplementary ; congruent"],
+        answer: 0,
+        en: "Failure of either condition—congruent corresponding angles or proportional corresponding sides—means the polygons are not similar.",
+        am: "ተጓዳኝ ማዕዘኖቻቸው ጉባኤ (congruent) ካልሆኑ ወይም ተጓዳኝ ጎኖቻቸው ተመጣጣኝ (proportional) ካልሆኑ ሁለት ባለብዙ ጎኖች ተመሳሳይ አይደሉም።"
+      },
+      {
+        id: 30,
+        section: "B. Similar Polygons",
+        q: "Any geometric figure is similar to __________.",
+        options: ["itself", "a circle", "a triangle", "nothing"],
+        answer: 0,
+        en: "By the reflexive property of similarity, every geometric figure is similar to itself with scale factor 1.",
+        am: "በተመሳሳይነት ፀብራቂ ባህሪ (reflexive property) መሰረት ማንኛውም ጂኦሜትሪክ ምስል ከራሱ (itself) ጋር ተመሳሳይ ነው።"
+      },
+
+      // SECTION C: Similar Triangles (31 - 45)
+      {
+        id: 31,
+        section: "C. Similar Triangles",
+        q: "Two triangles are similar when their corresponding sides are __________ and their corresponding angles are __________.",
+        options: ["proportional ; congruent", "congruent ; proportional", "parallel ; equal", "equal ; supplementary"],
+        answer: 0,
+        en: "Note the blank order: corresponding sides are proportional, and corresponding angles are congruent.",
+        am: "ሁለት ሶስት ማዕዘኖች ተመሳሳይ የሚሆኑት ተጓዳኝ ጎኖቻቸው ተመጣጣኝ (proportional) እና ተጓዳኝ ማዕዘኖቻቸው ጉባኤ (congruent) ሲሆኑ ነው።"
+      },
+      {
+        id: 32,
+        section: "C. Similar Triangles",
+        q: "If ΔABC ~ ΔDEF, then vertex A corresponds to vertex __________.",
+        options: ["D", "E", "F", "B"],
+        answer: 0,
+        en: "A is the first letter in ΔABC, matching D, the first letter in ΔDEF.",
+        am: "ΔABC ~ ΔDEF ከሆነ የመጀመሪያው ጫፍ A ከመጀመሪያው ጫፍ D ጋር ይዛመዳል።"
+      },
+      {
+        id: 33,
+        section: "C. Similar Triangles",
+        q: "If ΔABC ~ ΔDEF, then side AB corresponds to side __________.",
+        options: ["DE", "EF", "DF", "ED"],
+        answer: 0,
+        en: "Vertices A and B correspond to D and E, so side AB corresponds to side DE.",
+        am: "ΔABC ~ ΔDEF ከሆነ ጎን AB ከጎን DE ጋር ይዛመዳል።"
+      },
+      {
+        id: 34,
+        section: "C. Similar Triangles",
+        q: "If ΔABC ~ ΔDEF, then side BC corresponds to side __________.",
+        options: ["EF", "DE", "DF", "AC"],
+        answer: 0,
+        en: "Vertices B and C correspond to E and F, so side BC corresponds to side EF.",
+        am: "ΔABC ~ ΔDEF ከሆነ ጎን BC ከጎን EF ጋር ይዛመዳል።"
+      },
+      {
+        id: 35,
+        section: "C. Similar Triangles",
+        q: "If ΔABC ~ ΔDEF, then side AC corresponds to side __________.",
+        options: ["DF", "DE", "EF", "BC"],
+        answer: 0,
+        en: "Vertices A and C correspond to D and F, so side AC corresponds to side DF.",
+        am: "ΔABC ~ ΔDEF ከሆነ ጎን AC ከጎን DF ጋር ይዛመዳል።"
+      },
+      {
+        id: 36,
+        section: "C. Similar Triangles",
+        q: "If ΔABC ~ ΔDEF, then ∠A ≅ __________, ∠B ≅ __________, and ∠C ≅ __________.",
+        options: ["∠D, ∠E, ∠F", "∠F, ∠E, ∠D", "∠E, ∠D, ∠F", "∠D, ∠F, ∠E"],
+        answer: 0,
+        en: "Corresponding angles of ΔABC and ΔDEF match in exact vertex order: ∠A ≅ ∠D, ∠B ≅ ∠E, and ∠C ≅ ∠F.",
+        am: "ΔABC ~ ΔDEF ከሆነ ተጓዳኝ ማዕዘኖች በቅደም ተከተል ∠A ≅ ∠D, ∠B ≅ ∠E እና ∠C ≅ ∠F ይሆናሉ።"
+      },
+      {
+        id: 37,
+        section: "C. Similar Triangles",
+        q: "If ΔABC ~ ΔDEF, then AB/DE = BC/EF = AC/DF = __________.",
+        options: ["k (constant of proportionality)", "180°", "0", "90°"],
+        answer: 0,
+        en: "All three pairs of corresponding sides share the same constant ratio k.",
+        am: "ΔABC ~ ΔDEF ከሆነ AB/DE = BC/EF = AC/DF = k (የንፅፅር ቋሚ) ይሆናል።"
+      },
+      {
+        id: 38,
+        section: "C. Similar Triangles",
+        q: "The sum of the interior angles of any triangle is __________°.",
+        options: ["180", "90", "360", "270"],
+        answer: 0,
+        en: "The Triangle Angle Sum Theorem states that the three interior angles of any triangle always add up to 180°.",
+        am: "የማንኛውም ሶስት ማዕዘን የውስጥ ማዕዘኖች ድምር ሁልጊዜ 180° ነው።"
+      },
+      {
+        id: 39,
+        section: "C. Similar Triangles",
+        q: "If two angles of a triangle measure 105° and 29°, the third angle measures __________°.",
+        options: ["46", "56", "36", "75"],
+        answer: 0,
+        en: "180° − (105° + 29°) = 180° − 134° = 46°.",
+        am: "የሶስተኛው ማዕዘን መጠን = 180° − (105° + 29°) = 180° − 134° = 46° ነው።"
+      },
+      {
+        id: 40,
+        section: "C. Similar Triangles",
+        q: "If two angles of one triangle are congruent to two corresponding angles of another triangle, the triangles are similar by the __________ similarity theorem.",
+        options: ["AA (Angle-Angle)", "SSS", "SAS", "HL"],
+        answer: 0,
+        en: "The Angle-Angle (AA) Similarity Theorem guarantees similarity when two pairs of corresponding angles are congruent.",
+        am: "የአንዱ ሶስት ማዕዘን ሁለት ማዕዘኖች ከሌላኛው ሶስት ማዕዘን ሁለት ተጓዳኝ ማዕዘኖች ጋር ጉባኤ ከሆኑ፣ ሶስት ማዕዘኖቹ በ AA (ማዕዘን-ማዕዘን) ቲዎረም ተመሳሳይ ናቸው።"
+      },
+      {
+        id: 41,
+        section: "C. Similar Triangles",
+        q: "When a line through two sides of a triangle is parallel to the third side, the smaller triangle cut off is __________ to the original triangle.",
+        options: ["similar", "congruent", "perpendicular", "equal in area"],
+        answer: 0,
+        en: "A parallel line creates congruent corresponding angles with the transversal sides, making the smaller triangle similar to the whole triangle by AA.",
+        am: "በሶስት ማዕዘን ሁለት ጎኖች ላይ አልፎ ከሶስተኛው ጎን ጋር ትይዩ (parallel) የሆነ መስመር የሚቆርጠው ትንሹ ሶስት ማዕዘን ከዋናው ሶስት ማዕዘን ጋር ተመሳሳይ (similar) ነው።"
+      },
+      {
+        id: 42,
+        section: "C. Similar Triangles",
+        q: "Angles formed by a transversal cutting parallel lines may be congruent as __________ angles and __________ angles.",
+        options: ["corresponding ; alternate interior (or alternate exterior)", "acute ; obtuse", "complementary ; supplementary", "adjacent ; right"],
+        answer: 0,
+        en: "Parallel lines cut by a transversal produce congruent corresponding angles and congruent alternate interior/exterior angles.",
+        am: "ትይዩ መስመሮች በአቋራጭ መስመር ሲቆረጡ የሚፈጠሩ ተጓዳኝ ማዕዘኖች (corresponding angles) እና ተለዋዋጭ የውስጥ ማዕዘኖች (alternate interior angles) ጉባኤ ናቸው።"
+      },
+      {
+        id: 43,
+        section: "C. Similar Triangles",
+        q: "Vertically opposite angles are __________.",
+        options: ["congruent (or equal)", "supplementary", "complementary", "parallel"],
+        answer: 0,
+        en: "Whenever two lines intersect, the opposite (vertical) angles formed are always congruent.",
+        am: "ሁለት መስመሮች ሲቋረጡ የሚፈጠሩ ፊት-ለፊት ማዕዘኖች (Vertically opposite angles) ሁልጊዜ ጉባኤ/እኩል (congruent) ናቸው።"
+      },
+      {
+        id: 44,
+        section: "C. Similar Triangles",
+        q: "If two triangles have two pairs of corresponding congruent angles, their third pair of corresponding angles is also __________.",
+        options: ["congruent", "supplementary", "90°", "proportional"],
+        answer: 0,
+        en: "Since the sum of angles in every triangle is 180°, if two pairs are equal, the remaining third angles must also be equal.",
+        am: "የሶስት ማዕዘን ማዕዘኖች ድምር 180° ስለሆነ፣ ሁለት ጥንድ ተጓዳኝ ማዕዘኖች ጉባኤ ከሆኑ ሶስተኛው ጥንድ ተጓዳኝ ማዕዘንም ጉባኤ (congruent) ይሆናል።"
+      },
+      {
+        id: 45,
+        section: "C. Similar Triangles",
+        q: "The order of the letters in a similarity statement shows the __________ between corresponding vertices.",
+        options: ["correspondence", "perimeter", "area", "altitude"],
+        answer: 0,
+        en: "Writing ΔABC ~ ΔDEF specifically communicates the one-to-one correspondence between vertices (A↔D, B↔E, C↔F).",
+        am: "በተመሳሳይነት ዓረፍተ ነገር ውስጥ ያለው የፊደላት ቅደም ተከተል በተጓዳኝ ጫፎች መካከል ያለውን ተዛምዶ (correspondence) ያሳያል።"
+      },
+
+      // SECTION D: Tests for Similarity of Triangles (46 - 60)
+      {
+        id: 46,
+        section: "D. Tests for Similarity of Triangles",
+        q: "The three triangle similarity tests in this unit are __________, __________, and __________.",
+        options: ["AA, SAS, SSS", "ASA, AAS, HL", "SSA, AAA, RHS", "SSS, ASA, SAA"],
+        answer: 0,
+        en: "The three triangle similarity theorems studied in Grade 8 Unit 4 are AA, SAS, and SSS.",
+        am: "በዚህ ምዕራፍ ውስጥ የተማርናቸው ሶስቱ የሶስት ማዕዘን ተመሳሳይነት መፈተሻ ዘዴዎች AA, SAS እና SSS ናቸው።"
+      },
+      {
+        id: 47,
+        section: "D. Tests for Similarity of Triangles",
+        q: "AA is short for __________ similarity.",
+        options: ["Angle-Angle", "Area-Angle", "Altitude-Angle", "Adjacent-Angle"],
+        answer: 0,
+        en: "AA stands for Angle-Angle similarity.",
+        am: "AA ማለት የ Angle-Angle (ማዕዘን-ማዕዘን) ተመሳሳይነት ምህፃረ ቃል ነው።"
+      },
+      {
+        id: 48,
+        section: "D. Tests for Similarity of Triangles",
+        q: "According to the AA Similarity Theorem, if two angles of one triangle are congruent to two corresponding angles of another triangle, the triangles are __________.",
+        options: ["similar", "congruent", "equilateral", "right triangles"],
+        answer: 0,
+        en: "Two pairs of congruent corresponding angles are sufficient to prove two triangles are similar.",
+        am: "በ AA የተመሳሳይነት ቲዎረም መሰረት የአንዱ ሶስት ማዕዘን ሁለት ማዕዘኖች ከሌላኛው ሶስት ማዕዘን ሁለት ተጓዳኝ ማዕዘኖች ጋር ጉባኤ ከሆኑ ሶስት ማዕዘኖቹ ተመሳሳይ (similar) ናቸው።"
+      },
+      {
+        id: 49,
+        section: "D. Tests for Similarity of Triangles",
+        q: "In the AA test, the two known angles in the first triangle must correspond to __________ angles in the second triangle.",
+        options: ["congruent", "supplementary", "complementary", "obtuse"],
+        answer: 0,
+        en: "Each of the two angles must be congruent to its corresponding angle in the second triangle.",
+        am: "በ AA ፈተና ውስጥ በመጀመሪያው ሶስት ማዕዘን ውስጥ ያሉት ሁለቱ የታወቁ ማዕዘኖች በሁለተኛው ሶስት ማዕዘን ውስጥ ካሉ ጉባኤ (congruent) ማዕዘኖች ጋር መዛመድ አለባቸው።"
+      },
+      {
+        id: 50,
+        section: "D. Tests for Similarity of Triangles",
+        q: "SAS stands for __________.",
+        options: ["Side-Angle-Side", "Side-Area-Side", "Same-Angle-Same", "Sum-Angle-Sum"],
+        answer: 0,
+        en: "SAS stands for Side-Angle-Side.",
+        am: "SAS ማለት Side-Angle-Side (ጎን-ማዕዘን-ጎን) ማለት ነው።"
+      },
+      {
+        id: 51,
+        section: "D. Tests for Similarity of Triangles",
+        q: "According to the SAS Similarity Theorem, one pair of included angles must be __________ and the two sides including those angles must be __________.",
+        options: ["congruent ; proportional", "proportional ; congruent", "equal ; equal", "90° ; parallel"],
+        answer: 0,
+        en: "In SAS similarity, the included angle is congruent and the two adjacent sides forming that angle are proportional.",
+        am: "በ SAS የተመሳሳይነት ቲዎረም መሰረት በሁለቱ ጎኖች መካከል ያለው ማዕዘን ጉባኤ (congruent) ሲሆን ማዕዘኑን የያዙት ሁለቱ ጎኖች ደግሞ ተመጣጣኝ (proportional) መሆን አለባቸው።"
+      },
+      {
+        id: 52,
+        section: "D. Tests for Similarity of Triangles",
+        q: "The angle used in the SAS similarity test is the angle __________ by the two proportional sides.",
+        options: ["included (or formed)", "opposite", "bisected", "doubled"],
+        answer: 0,
+        en: "The congruent angle must sit directly between (be included by) the two pairs of proportional sides.",
+        am: "በ SAS የተመሳሳይነት ፈተና ውስጥ ጥቅም ላይ የሚውለው ማዕዘን በሁለቱ ተመጣጣኝ ጎኖች መካከል የተያዘው (included) ማዕዘን ነው።"
+      },
+      {
+        id: 53,
+        section: "D. Tests for Similarity of Triangles",
+        q: "SSS stands for __________.",
+        options: ["Side-Side-Side", "Same-Shape-Size", "Sum-Side-Square", "Scale-Side-System"],
+        answer: 0,
+        en: "SSS stands for Side-Side-Side.",
+        am: "SSS ማለት Side-Side-Side (ጎን-ጎን-ጎን) ማለት ነው።"
+      },
+      {
+        id: 54,
+        section: "D. Tests for Similarity of Triangles",
+        q: "According to the SSS Similarity Theorem, the three pairs of corresponding sides must be in the same __________.",
+        options: ["ratio (or proportion)", "direction", "length", "plane"],
+        answer: 0,
+        en: "All three pairs of corresponding sides must have the exact same ratio (scale factor).",
+        am: "በ SSS የተመሳሳይነት ቲዎረም መሰረት ሶስቱም ጥንድ ተጓዳኝ ጎኖች አንድ ዓይነት ንፅፅር (ratio) ሊኖራቸው ይገባል።"
+      },
+      {
+        id: 55,
+        section: "D. Tests for Similarity of Triangles",
+        q: "If AB/DE = BC/EF = AC/DF, then ΔABC is similar to Δ__________.",
+        options: ["DEF", "EFD", "FDE", "DFE"],
+        answer: 0,
+        en: "Matching vertices from the ratios: A↔D, B↔E, and C↔F, giving ΔDEF.",
+        am: "AB/DE = BC/EF = AC/DF ከሆነ፣ በጫፎች ተዛምዶ መሰረት ΔABC ከ ΔDEF ጋር ተመሳሳይ ነው።"
+      },
+      {
+        id: 56,
+        section: "D. Tests for Similarity of Triangles",
+        q: "If ∠C ≅ ∠F and AC/DF = BC/EF, then the triangles are similar by the __________ similarity theorem.",
+        options: ["SAS", "AA", "SSS", "HL"],
+        answer: 0,
+        en: "∠C is the angle included between sides AC and BC, while ∠F is included between DF and EF, satisfying SAS.",
+        am: "∠C ≅ ∠F ሆኖ AC/DF = BC/EF ከሆነ፣ ማዕዘኑ በሁለቱ ተመጣጣኝ ጎኖች መካከል ስለሚገኝ ሶስት ማዕዘኖቹ በ SAS የተመሳሳይነት ቲዎረም ተመሳሳይ ናቸው።"
+      },
+      {
+        id: 57,
+        section: "D. Tests for Similarity of Triangles",
+        q: "If ∠A ≅ ∠D and ∠B ≅ ∠E, then ΔABC ~ Δ__________ by AA.",
+        options: ["DEF", "EDF", "FED", "DFE"],
+        answer: 0,
+        en: "A corresponds to D, B corresponds to E, and the remaining vertex C corresponds to F: ΔDEF.",
+        am: "∠A ≅ ∠D እና ∠B ≅ ∠E ከሆነ፣ በ AA መሰረት ΔABC ~ ΔDEF ይሆናል።"
+      },
+      {
+        id: 58,
+        section: "D. Tests for Similarity of Triangles",
+        q: "If the three side lengths of one triangle are proportional to the three side lengths of another triangle, the triangles are similar by __________.",
+        options: ["SSS", "SAS", "AA", "ASA"],
+        answer: 0,
+        en: "Three pairs of proportional sides directly invoke the Side-Side-Side (SSS) Similarity Theorem.",
+        am: "የአንዱ ሶስት ማዕዘን ሶስት ጎኖች ከሌላኛው ሶስት ማዕዘን ሶስት ጎኖች ጋር ተመጣጣኝ ከሆኑ፣ ሶስት ማዕዘኖቹ በ SSS ተመሳሳይ ናቸው።"
+      },
+      {
+        id: 59,
+        section: "D. Tests for Similarity of Triangles",
+        q: "Similarity theorems are shortcut techniques used to determine whether two triangles are __________.",
+        options: ["similar", "right-angled", "isosceles", "equilateral"],
+        answer: 0,
+        en: "AA, SAS, and SSS allow us to prove similarity without checking all six parts (3 angles and 3 sides).",
+        am: "የተመሳሳይነት ቲዎረሞች ሁለት ሶስት ማዕዘኖች ተመሳሳይ (similar) መሆናቸውን በአጭር መንገድ ለማረጋገጥ የሚያገለግሉ ዘዴዎች ናቸው።"
+      },
+      {
+        id: 60,
+        section: "D. Tests for Similarity of Triangles",
+        q: "If two right triangles each have one congruent acute angle, their right angles are also congruent; therefore, the triangles are similar by __________.",
+        options: ["AA", "SSS", "SAS", "Pythagoras"],
+        answer: 0,
+        en: "Both triangles have a 90° angle plus one congruent acute angle, giving two pairs of congruent angles (AA).",
+        am: "ሁለት ቀጥተኛ ሶስት ማዕዘኖች አንድ ጉባኤ ሾጣጣ ማዕዘን ካላቸው 90° ማዕዘኖቻቸውም እኩል ስለሆኑ በ AA ተመሳሳይ ናቸው።"
+      },
+
+      // SECTION E: Proportional Sides and Applications (61 - 76)
+      {
+        id: 61,
+        section: "E. Proportional Sides and Applications",
+        q: "If ΔABC ~ ΔDEF and AB = 6 cm while DE = 9 cm, the ratio AB/DE is __________.",
+        options: ["2/3", "3/2", "6", "3"],
+        answer: 0,
+        en: "AB/DE = 6/9, which simplifies by dividing numerator and denominator by 3 to get 2/3.",
+        am: "AB/DE = 6/9 ሲቃለል 2/3 ይሆናል።"
+      },
+      {
+        id: 62,
+        section: "E. Proportional Sides and Applications",
+        q: "If corresponding sides are 10 cm and 4 cm, the ratio of the first side to the second side is __________.",
+        options: ["5/2 (or 2.5)", "2/5", "6", "40"],
+        answer: 0,
+        en: "Ratio of first to second = 10 / 4 = 5/2 (or 2.5).",
+        am: "የመጀመሪያው ጎን ለሁለተኛው ጎን ያለው ንፅፅር = 10 / 4 = 5/2 (ወይም 2.5) ነው።"
+      },
+      {
+        id: 63,
+        section: "E. Proportional Sides and Applications",
+        q: "If the scale factor from a smaller triangle to a larger triangle is 2.5 and a side of the smaller triangle is 8 cm, the corresponding side of the larger triangle is __________ cm.",
+        options: ["20", "3.2", "10.5", "16"],
+        answer: 0,
+        en: "Larger side = 8 cm × 2.5 = 20 cm.",
+        am: "የትልቁ ሶስት ማዕዘን ተጓዳኝ ጎን = 8 × 2.5 = 20 ሴ.ሜ ነው።"
+      },
+      {
+        id: 64,
+        section: "E. Proportional Sides and Applications",
+        q: "If the corresponding sides of two similar triangles are in the ratio 3:5, the scale factor from the first triangle to the second is __________.",
+        options: ["5/3", "3/5", "2", "15"],
+        answer: 0,
+        en: "To go from the first (3 parts) to the second (5 parts), multiply by Second/First = 5/3.",
+        am: "ተጓዳኝ ጎኖች በ 3:5 ንፅፅር ከሆኑ፣ ከመጀመሪያው ወደ ሁለተኛው ያለው ስኬል ፋክተር 5/3 ነው (ምክንያቱም 3 × 5/3 = 5)።"
+      },
+      {
+        id: 65,
+        section: "E. Proportional Sides and Applications",
+        q: "If a triangle has sides 4 cm, 9 cm, and 11 cm, and the shortest side of a similar triangle is 12 cm, the scale factor is __________.",
+        options: ["3", "1/3", "8", "4"],
+        answer: 0,
+        en: "The shortest side 4 cm corresponds to 12 cm. Scale factor = 12 / 4 = 3.",
+        am: "በጣም አጭሩ ጎን 4 ሴ.ሜ ከ 12 ሴ.ሜ ጋር ስለሚዛመድ ስኬል ፋክተሩ = 12 / 4 = 3 ነው።"
+      },
+      {
+        id: 66,
+        section: "E. Proportional Sides and Applications",
+        q: "Using the scale factor in the previous item (3), the side corresponding to 9 cm is __________ cm.",
+        options: ["27", "12", "18", "3"],
+        answer: 0,
+        en: "9 cm × 3 = 27 cm.",
+        am: "9 ሴ.ሜ × 3 = 27 ሴ.ሜ ይሆናል።"
+      },
+      {
+        id: 67,
+        section: "E. Proportional Sides and Applications",
+        q: "Using the scale factor in the previous item (3), the side corresponding to 11 cm is __________ cm.",
+        options: ["33", "14", "22", "3.67"],
+        answer: 0,
+        en: "11 cm × 3 = 33 cm.",
+        am: "11 ሴ.ሜ × 3 = 33 ሴ.ሜ ይሆናል።"
+      },
+      {
+        id: 68,
+        section: "E. Proportional Sides and Applications",
+        q: "If ΔLMN ~ ΔPQR and LM = 12, MN = 15, LN = 18, with scale factor 2/3 from ΔLMN to ΔPQR, then the corresponding side to LM (PQ) is __________.",
+        options: ["8", "18", "10", "12"],
+        answer: 0,
+        en: "Multiply LM by the scale factor 2/3: PQ = 12 × (2/3) = 8.",
+        am: "PQ = LM × (2/3) = 12 × (2/3) = 8 ይሆናል።"
+      },
+      {
+        id: 69,
+        section: "E. Proportional Sides and Applications",
+        q: "With the same scale factor (2/3), the side corresponding to MN = 15 (QR) is __________.",
+        options: ["10", "22.5", "12", "9"],
+        answer: 0,
+        en: "Multiply MN by 2/3: QR = 15 × (2/3) = 10.",
+        am: "QR = MN × (2/3) = 15 × (2/3) = 10 ይሆናል።"
+      },
+      {
+        id: 70,
+        section: "E. Proportional Sides and Applications",
+        q: "With the same scale factor (2/3), the side corresponding to LN = 18 (PR) is __________.",
+        options: ["12", "27", "14", "9"],
+        answer: 0,
+        en: "Multiply LN by 2/3: PR = 18 × (2/3) = 12.",
+        am: "PR = LN × (2/3) = 18 × (2/3) = 12 ይሆናል።"
+      },
+      {
+        id: 71,
+        section: "E. Proportional Sides and Applications",
+        q: "Similar triangles can be used to find heights or distances that are difficult to measure __________.",
+        options: ["directly", "mentally", "with a protractor", "by guessing"],
+        answer: 0,
+        en: "Indirect measurement uses similar triangles (like shadow reckoning) to calculate tall heights or wide distances that cannot be measured directly.",
+        am: "ተመሳሳይ ሶስት ማዕዘኖች በቀጥታ (directly) ለመለካት አስቸጋሪ የሆኑ ከፍታዎችን ወይም ርቀቶችን ለማግኘት ያገለግላሉ።"
+      },
+      {
+        id: 72,
+        section: "E. Proportional Sides and Applications",
+        q: "If an object and its shadow form corresponding similar triangles, the ratio of height to shadow length is __________ in both triangles.",
+        options: ["equal (or the same)", "zero", "doubled", "reversed"],
+        answer: 0,
+        en: "At the same time of day, the sun's rays hit at the same angle, making the height-to-shadow ratio identical for all vertical objects.",
+        am: "አንድ ነገር እና ጥላው ተመሳሳይ ሶስት ማዕዘኖችን ከፈጠሩ፣ በሁለቱም ሶስት ማዕዘኖች ውስጥ የቁመት እና የጥላ ርዝመት ንፅፅር እኩል (equal) ነው።"
+      },
+      {
+        id: 73,
+        section: "E. Proportional Sides and Applications",
+        q: "A person is 1.8 m tall and casts a 4.2 m shadow. If a building casts a 28 m shadow, the height-to-shadow proportion can be written as h/28 = __________/4.2.",
+        options: ["1.8", "4.2", "28", "12"],
+        answer: 0,
+        en: "Matching height/shadow = height/shadow gives h / 28 = 1.8 / 4.2 (which solves to h = 12 m).",
+        am: "ቁመት ለጥላ ያለው ንፅፅር h/28 = 1.8/4.2 ተብሎ ይፃፋል።"
+      },
+      {
+        id: 74,
+        section: "E. Proportional Sides and Applications",
+        q: "A tree and its shadow can be used in a problem involving __________ triangles.",
+        options: ["similar", "equilateral", "obtuse", "congruent"],
+        answer: 0,
+        en: "A vertical tree, its ground shadow, and the sun's ray form a right triangle similar to that of another object and its shadow.",
+        am: "ዛፍ እና ጥላው ተመሳሳይ (similar) ሶስት ማዕዘኖችን በሚመለከቱ የሒሳብ ጥያቄዎች ውስጥ ጥቅም ላይ ይውላሉ።"
+      },
+      {
+        id: 75,
+        section: "E. Proportional Sides and Applications",
+        q: "If DE ∥ BC in ΔABC, then ΔADE is similar to Δ__________ by the AA similarity theorem.",
+        options: ["ABC", "ACB", "BCA", "CBA"],
+        answer: 0,
+        en: "Since DE ∥ BC, corresponding angles ∠ADE ≅ ∠ABC and ∠AED ≅ ∠ACB, proving ΔADE ~ ΔABC.",
+        am: "በ ΔABC ውስጥ DE ∥ BC ከሆነ፣ በ AA የተመሳሳይነት ቲዎረም መሰረት ΔADE ከ ΔABC ጋር ተመሳሳይ ነው።"
+      },
+      {
+        id: 76,
+        section: "E. Proportional Sides and Applications",
+        q: "When two parallel lines are cut by a transversal, corresponding angles are __________.",
+        options: ["congruent", "supplementary", "complementary", "perpendicular"],
+        answer: 0,
+        en: "A fundamental postulate of parallel lines states that corresponding angles formed by a transversal are congruent.",
+        am: "ሁለት ትይዩ መስመሮች በአቋራጭ መስመር ሲቆረጡ የሚፈጠሩ ተጓዳኝ ማዕዘኖች (corresponding angles) ጉባኤ (congruent) ናቸው።"
+      },
+
+      // SECTION F: Perimeter and Area of Similar Triangles (77 - 96)
+      {
+        id: 77,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "The perimeter of a triangle is the __________ of the lengths of its three sides.",
+        options: ["sum", "product", "average", "difference"],
+        answer: 0,
+        en: "Perimeter is the total distance around a polygon, found by adding (summing) all side lengths.",
+        am: "የሶስት ማዕዘን ዙሪያ (perimeter) ማለት የሶስቱም ጎኖቹ ርዝመት ድምር (sum) ነው።"
+      },
+      {
+        id: 78,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "The area of a triangle is one-half the product of its __________ and corresponding height.",
+        options: ["base", "perimeter", "hypotenuse", "angle"],
+        answer: 0,
+        en: "Area of a triangle = 1/2 × base × height.",
+        am: "የሶስት ማዕዘን ስፋት የመሰረቱ (base) እና የተጓዳኝ ከፍታው ብዜት ግማሽ (1/2 × base × height) ነው።"
+      },
+      {
+        id: 79,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "The area of a right-angled triangle is calculated using one-half × __________ × __________.",
+        options: ["base ; height (the two legs)", "hypotenuse ; perimeter", "side ; side ; side", "base ; hypotenuse"],
+        answer: 0,
+        en: "In a right triangle, the two perpendicular legs serve as the base and height: Area = 1/2 × base × height.",
+        am: "የቀጥተኛ ሶስት ማዕዘን ስፋት 1/2 × መሰረት (base) × ከፍታ (height) በሚለው ቀመር ይሰላል።"
+      },
+      {
+        id: 80,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If ΔABC ~ ΔDEF with scale factor k, then the ratio of their corresponding side lengths is __________.",
+        options: ["k", "k²", "2k", "√k"],
+        answer: 0,
+        en: "By definition, the ratio of corresponding side lengths of similar triangles is the scale factor k.",
+        am: "ΔABC ~ ΔDEF በስኬል ፋክተር k ከሆነ፣ የተጓዳኝ ጎኖቻቸው ንፅፅር k ነው።"
+      },
+      {
+        id: 81,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If ΔABC ~ ΔDEF with constant of proportionality k, then P(ΔABC) = __________ × P(ΔDEF).",
+        options: ["k", "k²", "1/k", "2k"],
+        answer: 0,
+        en: "The perimeter of ΔABC equals k times the perimeter of ΔDEF.",
+        am: "ΔABC ~ ΔDEF በንፅፅር ቋሚ k ከሆነ፣ የ ΔABC ዙሪያ P(ΔABC) = k × P(ΔDEF) ይሆናል።"
+      },
+      {
+        id: 82,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "For similar triangles, the ratio of their perimeters is equal to the __________ factor.",
+        options: ["scale", "square", "cube", "prime"],
+        answer: 0,
+        en: "The ratio of perimeters of two similar polygons is always equal to their scale factor k.",
+        am: "ለተመሳሳይ ሶስት ማዕዘኖች የዙሪያዎቻቸው ንፅፅር ከስኬል ፋክተሩ (scale factor) ጋር እኩል ነው።"
+      },
+      {
+        id: 83,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If ΔABC ~ ΔDEF with scale factor k, then a(ΔABC) = __________ × a(ΔDEF).",
+        options: ["k²", "k", "2k", "k³"],
+        answer: 0,
+        en: "Because both base and height scale by k, the area scales by k × k = k².",
+        am: "ΔABC ~ ΔDEF በስኬል ፋክተር k ከሆነ፣ የ ΔABC ስፋት a(ΔABC) = k² × a(ΔDEF) ይሆናል።"
+      },
+      {
+        id: 84,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "For similar triangles, the ratio of their areas is the __________ of the scale factor.",
+        options: ["square", "double", "half", "square root"],
+        answer: 0,
+        en: "Ratio of areas = (scale factor)² = k².",
+        am: "ለተመሳሳይ ሶስት ማዕዘኖች የስፋቶቻቸው ንፅፅር የስኬል ፋክተሩ ካሬ (square / k²) ነው።"
+      },
+      {
+        id: 85,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If the ratio of corresponding sides of two similar triangles is 2:3, the ratio of their perimeters is __________.",
+        options: ["2:3", "4:9", "8:27", "3:2"],
+        answer: 0,
+        en: "The ratio of perimeters equals the ratio of corresponding sides, which is 2:3.",
+        am: "የተጓዳኝ ጎኖች ንፅፅር 2:3 ከሆነ፣ የዙሪያዎቻቸው ንፅፅርም 2:3 ነው።"
+      },
+      {
+        id: 86,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If the ratio of corresponding sides of two similar triangles is 2:3, the ratio of their areas is __________.",
+        options: ["4:9", "2:3", "6:9", "4:6"],
+        answer: 0,
+        en: "Square both terms of the side ratio: 2² : 3² = 4:9.",
+        am: "የተጓዳኝ ጎኖች ንፅፅር 2:3 ከሆነ፣ የስፋቶቻቸው ንፅፅር 2² : 3² = 4:9 ይሆናል።"
+      },
+      {
+        id: 87,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If the scale factor is 4, the ratio of the perimeters is __________ and the ratio of the areas is __________.",
+        options: ["4:1 (or 4) ; 16:1 (or 16)", "16:1 ; 4:1", "4:1 ; 8:1", "2:1 ; 4:1"],
+        answer: 0,
+        en: "Perimeter ratio = k = 4 (4:1); Area ratio = k² = 4² = 16 (16:1).",
+        am: "ስኬል ፋክተሩ 4 ከሆነ፣ የዙሪያዎቻቸው ንፅፅር 4 (4:1) ሲሆን የስፋቶቻቸው ንፅፅር ደግሞ 4² = 16 (16:1) ነው።"
+      },
+      {
+        id: 88,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If the scale factor is 1/2, the ratio of the areas is __________.",
+        options: ["1/4 (or 1:4)", "1/2", "1/8", "2"],
+        answer: 0,
+        en: "Square the scale factor: (1/2)² = 1/4.",
+        am: "ስኬል ፋክተሩ 1/2 ከሆነ፣ የስፋቶቻቸው ንፅፅር (1/2)² = 1/4 ይሆናል።"
+      },
+      {
+        id: 89,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If the ratio of the areas of two similar triangles is 25:49, the ratio of their corresponding sides is __________.",
+        options: ["5:7", "25:49", "625:2401", "7:5"],
+        answer: 0,
+        en: "Take the square root of the area ratio: √25 : √49 = 5:7.",
+        am: "የስፋቶቻቸው ንፅፅር 25:49 ከሆነ፣ የተጓዳኝ ጎኖቻቸው ንፅፅር ካሬ ሩት √25 : √49 = 5:7 ነው።"
+      },
+      {
+        id: 90,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If the ratio of corresponding sides of two similar triangles is 3:4, the ratio of their areas is __________.",
+        options: ["9:16", "3:4", "6:8", "27:64"],
+        answer: 0,
+        en: "Square the side ratio: 3² : 4² = 9:16.",
+        am: "የተጓዳኝ ጎኖች ንፅፅር 3:4 ከሆነ፣ የስፋቶቻቸው ንፅፅር 3² : 4² = 9:16 ይሆናል።"
+      },
+      {
+        id: 91,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If the perimeter of ΔABC is 30 cm and the scale factor from ΔABC to ΔDEF is 2, the perimeter of ΔDEF is __________ cm.",
+        options: ["60", "15", "120", "32"],
+        answer: 0,
+        en: "Multiply the perimeter by the scale factor: 30 cm × 2 = 60 cm.",
+        am: "የ ΔDEF ዙሪያ = 30 ሴ.ሜ × 2 = 60 ሴ.ሜ ይሆናል።"
+      },
+      {
+        id: 92,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If the area of a triangle is 12 cm² and the scale factor to a similar triangle is 3, the area of the similar triangle is __________ cm².",
+        options: ["108", "36", "72", "24"],
+        answer: 0,
+        en: "Multiply area by k²: 12 cm² × 3² = 12 × 9 = 108 cm².",
+        am: "የተመሳሳዩ ሶስት ማዕዘን ስፋት = 12 × 3² = 12 × 9 = 108 ሴ.ሜ² ነው።"
+      },
+      {
+        id: 93,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If the side lengths of a triangle are doubled, its perimeter is multiplied by __________.",
+        options: ["2", "4", "8", "1"],
+        answer: 0,
+        en: "Doubling sides means k = 2, so the perimeter is multiplied by k = 2.",
+        am: "የሶስት ማዕዘን ጎኖች እጥፍ (በ 2 ሲባዙ) ዙሪያው በ 2 ይባዛል።"
+      },
+      {
+        id: 94,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If the side lengths of a triangle are doubled, its area is multiplied by __________.",
+        options: ["4", "2", "6", "8"],
+        answer: 0,
+        en: "Doubling sides means k = 2, so the area is multiplied by k² = 2² = 4.",
+        am: "የሶስት ማዕዘን ጎኖች እጥፍ (በ 2 ሲባዙ) ስፋቱ በ 2² = 4 ይባዛል።"
+      },
+      {
+        id: 95,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "If two similar triangles have a side ratio of 1:3, their area ratio is __________.",
+        options: ["1:9", "1:3", "1:6", "3:1"],
+        answer: 0,
+        en: "Square the ratio 1:3 to get 1² : 3² = 1:9.",
+        am: "የጎኖቻቸው ንፅፅር 1:3 ከሆነ፣ የስፋቶቻቸው ንፅፅር 1² : 3² = 1:9 ይሆናል።"
+      },
+      {
+        id: 96,
+        section: "F. Perimeter and Area of Similar Triangles",
+        q: "The altitudes of two similar triangles are in the same ratio as their corresponding __________.",
+        options: ["sides (or scale factor)", "areas", "angles", "squares of sides"],
+        answer: 0,
+        en: "Corresponding altitudes, medians, and angle bisectors of similar triangles all share the exact same ratio k as the corresponding sides.",
+        am: "የሁለት ተመሳሳይ ሶስት ማዕዘኖች ከፍታዎች (altitudes) ንፅፅር ከተጓዳኝ ጎኖቻቸው (sides) ንፅፅር ጋር እኩል ነው።"
+      },
+
+      // SECTION G: Mixed Review and Mathematical Statements (97 - 111)
+      {
+        id: 97,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "The statement \"two similar polygons are necessarily congruent\" is __________ (true/false).",
+        options: ["false", "true"],
+        answer: 0,
+        en: "False. Similar polygons have the same shape, but they can have completely different sizes.",
+        am: "ሐሰት (False)። ተመሳሳይ ባለብዙ ጎኖች አንድ ዓይነት ቅርፅ ቢኖራቸውም መጠናቸው የተለያየ ሊሆን ስለሚችል የግድ ጉባኤ አይደሉም።"
+      },
+      {
+        id: 98,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "The statement \"two congruent polygons are necessarily similar\" is __________ (true/false).",
+        options: ["true", "false"],
+        answer: 0,
+        en: "True. Congruent polygons have congruent angles and proportional sides with a scale factor of 1.",
+        am: "እውነት (True)። ሁለት ጉባኤ ባለብዙ ጎኖች አንድ ዓይነት ቅርፅ እና 1 የሆነ ስኬል ፋክተር ስላላቸው ሁልጊዜም ተመሳሳይ ናቸው።"
+      },
+      {
+        id: 99,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "Congruence is a special case of similarity when the scale factor is __________.",
+        options: ["1", "0", "2", "1/2"],
+        answer: 0,
+        en: "When k = 1, corresponding sides are equal in length, making the similar figures congruent.",
+        am: "ጉባኤነት (Congruence) ስኬል ፋክተሩ 1 ሲሆን የሚከሰት የተመሳሳይነት ልዩ ሁኔታ ነው።"
+      },
+      {
+        id: 100,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "Two triangles with the same area are not necessarily __________.",
+        options: ["similar (or congruent)", "polygons", "closed figures", "two-dimensional"],
+        answer: 0,
+        en: "Two triangles can have the same area (e.g., base 6 height 4 vs base 8 height 3, both area 12) without having the same shape.",
+        am: "እኩል ስፋት ያላቸው ሁለት ሶስት ማዕዘኖች ቅርፃቸው የተለያየ ሊሆን ስለሚችል የግድ ተመሳሳይ (similar) ወይም ጉባኤ አይደሉም።"
+      },
+      {
+        id: 101,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "Doubling the side lengths of a triangle doubles its perimeter but multiplies its area by __________.",
+        options: ["4", "2", "8", "16"],
+        answer: 0,
+        en: "Perimeter scales by k = 2, whereas area scales by k² = 2² = 4.",
+        am: "የሶስት ማዕዘን ጎኖችን እጥፍ ማድረግ ዙሪያውን በ 2 ሲያበዛው ስፋቱን ግን በ 4 ያባዛዋል።"
+      },
+      {
+        id: 102,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "If ΔABC ~ ΔDEF and the ratio of corresponding altitudes is 1:3, the ratio of corresponding side lengths is __________.",
+        options: ["1:3", "1:9", "3:1", "1:6"],
+        answer: 0,
+        en: "The ratio of corresponding altitudes equals the ratio of corresponding sides (1:3).",
+        am: "የተጓዳኝ ከፍታዎች ንፅፅር 1:3 ከሆነ፣ የተጓዳኝ ጎኖች ንፅፅርም 1:3 ነው።"
+      },
+      {
+        id: 103,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "If the sides of the smaller triangle are 3 cm, 5 cm, and 7 cm and the scale factor to the larger triangle is 3, the larger triangle has sides __________ cm, __________ cm, and __________ cm.",
+        options: ["9, 15, 21", "6, 8, 10", "6, 10, 14", "1, 5/3, 7/3"],
+        answer: 0,
+        en: "Multiply each side by 3: 3×3 = 9 cm, 5×3 = 15 cm, and 7×3 = 21 cm.",
+        am: "እያንዳንዱን ጎን በ 3 ስናባዛ፡ 3×3 = 9 ሴ.ሜ፣ 5×3 = 15 ሴ.ሜ እና 7×3 = 21 ሴ.ሜ ይሆናሉ።"
+      },
+      {
+        id: 104,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "If M and N are the midpoints of AB and BC respectively in ΔABC, then AM/AB = __________.",
+        options: ["1/2", "2", "1/3", "1/4"],
+        answer: 0,
+        en: "Since M is the midpoint of AB, AM is half the length of AB, so AM/AB = 1/2.",
+        am: "M የ AB መካከለኛ ነጥብ ስለሆነ AM የ AB ግማሽ ነው፤ ስለዚህ AM/AB = 1/2 ይሆናል።"
+      },
+      {
+        id: 105,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "The symbol ~ means \"is __________ to\".",
+        options: ["similar", "congruent", "parallel", "perpendicular"],
+        answer: 0,
+        en: "The symbol ~ is read as \"is similar to\".",
+        am: "~ የሚለው ምልክት \"ተመሳሳይ ነው\" (is similar to) ማለት ነው።"
+      },
+      {
+        id: 106,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "The symbol ≅ means \"is __________ to\" or \"is congruent to\".",
+        options: ["congruent (or equal in shape and size)", "similar", "parallel", "perpendicular"],
+        answer: 0,
+        en: "The symbol ≅ means \"is congruent to\".",
+        am: "≅ የሚለው ምልክት \"ጉባኤ ነው\" (is congruent to) ማለት ነው።"
+      },
+      {
+        id: 107,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "The symbol ∥ means \"is __________ to\".",
+        options: ["parallel", "perpendicular", "similar", "congruent"],
+        answer: 0,
+        en: "Two vertical bars (∥) indicate that two lines or segments are parallel.",
+        am: "∥ የሚለው ምልክት \"ትይዩ ነው\" (is parallel to) ማለት ነው።"
+      },
+      {
+        id: 108,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "In a similarity statement, corresponding angles have equal __________ while corresponding sides have equal __________.",
+        options: ["measures ; ratios", "lengths ; angles", "areas ; perimeters", "sums ; products"],
+        answer: 0,
+        en: "Corresponding angles have equal degree measures, and corresponding sides have equal ratios.",
+        am: "በተመሳሳይነት ዓረፍተ ነገር ውስጥ ተጓዳኝ ማዕዘኖች እኩል መጠን (measures) ሲኖራቸው ተጓዳኝ ጎኖች ደግሞ እኩል ንፅፅር (ratios) አላቸው።"
+      },
+      {
+        id: 109,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "If corresponding side ratios are not equal, the polygons are __________ similar.",
+        options: ["not", "always", "partially", "congruently"],
+        answer: 0,
+        en: "Proportional corresponding sides are mandatory for similarity; unequal ratios mean the polygons are not similar.",
+        am: "የተጓዳኝ ጎኖች ንፅፅር እኩል ካልሆነ ባለብዙ ጎኖቹ ተመሳሳይ አይደሉም (not similar)።"
+      },
+      {
+        id: 110,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "If corresponding angles are congruent and corresponding sides are proportional, the polygons are __________.",
+        options: ["similar", "congruent", "equilateral", "right-angled"],
+        answer: 0,
+        en: "These two conditions together form the exact definition of similar polygons.",
+        am: "ተጓዳኝ ማዕዘኖች ጉባኤ እና ተጓዳኝ ጎኖች ተመጣጣኝ ከሆኑ ባለብዙ ጎኖቹ ተመሳሳይ (similar) ናቸው።"
+      },
+      {
+        id: 111,
+        section: "G. Mixed Review and Mathematical Statements",
+        q: "The ratio of corresponding sides is also called the constant of __________.",
+        options: ["proportionality", "similarity", "congruence", "addition"],
+        answer: 0,
+        en: "The constant ratio k between corresponding sides of similar figures is called the constant of proportionality (or scale factor).",
+        am: "የተጓዳኝ ጎኖች ንፅፅር የንፅፅር ቋሚ (constant of proportionality) ተብሎም ይጠራል።"
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let studentInfo = {
+      name: "",
+      id: "",
+      section: ""
+    };
+
+    let currentIndex = 0;
+    // userAnswers[i] = null (unanswered) OR { selectedIndex, isCorrect, shuffledOptions }
+    let userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+    let questionOptionMaps = []; // Stores shuffled options per question so review stays consistent
+    let quizSubmitted = false;
+
+    // Dedicated British Female Narrator State
+    let narratorEnabled = true;
+    let selectedBritishVoice = null;
+
+    // =========================================================================
+    // INITIALIZATION & BRITISH FEMALE NARRATOR SETUP
+    // =========================================================================
+    function initVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const loadVoices = () => {
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices.length) return;
+
+        // Prioritize British English female voices (en-GB)
+        const britishFemaleKeywords = ['hazel', 'libby', 'sonia', 'serena', 'kate', 'stephanie', 'fiona', 'martha', 'google uk english female', 'female'];
+        const gbVoices = voices.filter(v => v.lang && (v.lang.toLowerCase() === 'en-gb' || v.lang.toLowerCase().startsWith('en_gb')));
+
+        if (gbVoices.length > 0) {
+          selectedBritishVoice = gbVoices.find(v =>
+            britishFemaleKeywords.some(kw => v.name.toLowerCase().includes(kw))
+          ) || gbVoices[0];
+        } else {
+          // Fallback to any English female voice
+          selectedBritishVoice = voices.find(v =>
+            v.lang && v.lang.startsWith('en') && britishFemaleKeywords.some(kw => v.name.toLowerCase().includes(kw))
+          ) || voices.find(v => v.lang && v.lang.startsWith('en')) || voices[0];
+        }
+      };
+
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text) {
+      if (!narratorEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        // Clean math symbols for natural British narration
+        const cleanText = text
+          .replace(/__________/g, "blank")
+          .replace(/~/g, " is similar to ")
+          .replace(/≅/g, " is congruent to ")
+          .replace(/∥/g, " is parallel to ")
+          .replace(/Δ/g, "triangle ")
+          .replace(/∠/g, "angle ")
+          .replace(/²/g, " squared")
+          .replace(/³/g, " cubed");
+
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        if (selectedBritishVoice) {
+          utterance.voice = selectedBritishVoice;
+        }
+        utterance.lang = 'en-GB';
+        utterance.rate = 0.96;
+        utterance.pitch = 1.08;
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        console.warn("Speech synthesis unavailable:", e);
+      }
+    }
+
+    function toggleNarrator() {
+      narratorEnabled = !narratorEnabled;
+      const icon = document.getElementById('narratorIcon');
+      const statusText = document.getElementById('narratorStatusText');
+      if (narratorEnabled) {
+        icon.textContent = "🔊";
+        statusText.textContent = "British Narrator: ON";
+        speakText("British narrator enabled.");
+      } else {
+        icon.textContent = "🔇";
+        statusText.textContent = "British Narrator: OFF";
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakCurrentQuestion() {
+      const qObj = QUIZ_QUESTIONS[currentIndex];
+      speakText(`Question ${qObj.id}. ${qObj.q}`);
+    }
+
+    function speakExplanation() {
+      const qObj = QUIZ_QUESTIONS[currentIndex];
+      speakText(qObj.en);
+    }
+
+    // Prepare shuffled options for all 111 questions once at start
+    function prepareShuffledOptions() {
+      questionOptionMaps = QUIZ_QUESTIONS.map(q => {
+        const mapped = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        // Fisher-Yates shuffle
+        for (let i = mapped.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [mapped[i], mapped[j]] = [mapped[j], mapped[i]];
+        }
+        return mapped;
+      });
+    }
+
+    // =========================================================================
+    // START QUIZ & NAVIGATION LOGIC
+    // =========================================================================
+    function startQuiz() {
+      const nameVal = document.getElementById('studentNameInput').value.trim();
+      const idVal = document.getElementById('studentIdInput').value.trim();
+      const secVal = document.getElementById('studentSectionInput').value.trim() || "Grade 8";
+      const errBox = document.getElementById('idErrorMsg');
+
+      if (!nameVal || !idVal) {
+        errBox.classList.remove('hidden');
+        speakText("Please enter your full name and I D number before starting.");
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      studentInfo = { name: nameVal, id: idVal, section: secVal };
+
+      // Populate header details
+      document.getElementById('displayStudentName').textContent = studentInfo.name;
+      document.getElementById('displayStudentId').textContent = studentInfo.id;
+      const initials = studentInfo.name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+      document.getElementById('studentInitials').textContent = initials || "ST";
+
+      prepareShuffledOptions();
+      buildQuestionGrid();
+
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      renderQuestion(0, true);
+    }
+
+    function buildQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `grid-btn-${idx}`;
+        btn.textContent = q.id;
+        btn.onclick = () => renderQuestion(idx, true);
+        btn.className = "h-8 rounded-lg text-xs font-bold transition flex items-center justify-center border border-slate-200 bg-slate-100 text-slate-700 hover:bg-indigo-100";
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateProgressAndGrid() {
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      userAnswers.forEach((ans, idx) => {
+        const gridBtn = document.getElementById(`grid-btn-${idx}`);
+        if (ans !== null) {
+          answeredCount++;
+          if (ans.isCorrect) correctCount++;
+        }
+
+        if (gridBtn) {
+          let baseClass = "h-8 rounded-lg text-xs font-bold transition flex items-center justify-center ";
+          if (idx === currentIndex) {
+            baseClass += "ring-2 ring-indigo-600 ring-offset-1 ";
+          }
+          if (ans === null) {
+            baseClass += "bg-slate-100 text-slate-700 border border-slate-200 hover:bg-indigo-50";
+          } else if (ans.isCorrect) {
+            baseClass += "bg-emerald-500 text-white border border-emerald-600";
+          } else {
+            baseClass += "bg-rose-500 text-white border border-rose-600";
+          }
+          gridBtn.className = baseClass;
+        }
+      });
+
+      const pct = Math.round((answeredCount / QUIZ_QUESTIONS.length) * 100);
+      document.getElementById('liveScoreDisplay').textContent = correctCount;
+      document.getElementById('answeredCountDisplay').textContent = answeredCount;
+      document.getElementById('progressPercentDisplay').textContent = `${pct}%`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+    }
+
+    function renderQuestion(index, shouldNarrate = false) {
+      currentIndex = index;
+      const qObj = QUIZ_QUESTIONS[index];
+      const options = questionOptionMaps[index];
+      const existingAnswer = userAnswers[index];
+
+      // Update Section Dropdown & Badge
+      document.getElementById('sectionBadge').textContent = qObj.section;
+      const secSelect = document.getElementById('sectionJumpSelect');
+      if (index < 10) secSelect.value = "0";
+      else if (index < 30) secSelect.value = "10";
+      else if (index < 45) secSelect.value = "30";
+      else if (index < 60) secSelect.value = "45";
+      else if (index < 76) secSelect.value = "60";
+      else if (index < 96) secSelect.value = "76";
+      else secSelect.value = "96";
+
+      // Update Question Number & Prompt
+      document.getElementById('questionNumberPill').textContent = `Question ${qObj.id} of ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('questionText').textContent = qObj.q;
+
+      // Lock badge visibility
+      const lockBadge = document.getElementById('lockStatusBadge');
+      if (existingAnswer !== null) {
+        lockBadge.classList.remove('hidden');
+      } else {
+        lockBadge.classList.add('hidden');
+      }
+
+      // Render Clickable Matching Buttons
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      options.forEach((opt, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = existingAnswer !== null;
+
+        let btnStyle = "option-btn w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 font-semibold text-sm sm:text-base ";
+        let badgeStyle = "w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-xs shrink-0 ";
+
+        if (existingAnswer === null) {
+          btnStyle += "bg-white border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/40 text-slate-800 cursor-pointer";
+          badgeStyle += "bg-indigo-100 text-indigo-700";
+        } else {
+          // Answer already locked (irreversible)
+          if (opt.isCorrect) {
+            btnStyle += "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm";
+            badgeStyle += "bg-emerald-600 text-white";
+          } else if (optIdx === existingAnswer.selectedIndex && !opt.isCorrect) {
+            btnStyle += "bg-rose-50 border-rose-500 text-rose-950";
+            badgeStyle += "bg-rose-600 text-white";
+          } else {
+            btnStyle += "bg-slate-50 border-slate-200 text-slate-400 opacity-70";
+            badgeStyle += "bg-slate-200 text-slate-500";
+          }
+        }
+
+        btn.className = btnStyle;
+        btn.innerHTML = `
+          <span class="${badgeStyle}">${letters[optIdx]}</span>
+          <span class="flex-1">${opt.text}</span>
+          ${existingAnswer !== null && opt.isCorrect ? '<span class="text-emerald-600 font-extrabold text-lg">✓</span>' : ''}
+          ${existingAnswer !== null && optIdx === existingAnswer.selectedIndex && !opt.isCorrect ? '<span class="text-rose-600 font-extrabold text-lg">✕</span>' : ''}
+        `;
+
+        if (existingAnswer === null) {
+          btn.onclick = () => selectAnswer(optIdx);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // Render Instant Feedback Box if Answered
+      const feedbackBox = document.getElementById('feedbackBox');
+      if (existingAnswer !== null) {
+        feedbackBox.classList.remove('hidden');
+        if (existingAnswer.isCorrect) {
+          feedbackBox.className = "rounded-2xl p-5 border-2 bg-emerald-50/90 border-emerald-400 text-emerald-950 transition-all";
+          document.getElementById('feedbackIcon').textContent = "🎉";
+          document.getElementById('feedbackTitle').textContent = "Spot On! Correct Answer.";
+          document.getElementById('feedbackSubtitle').textContent = "Your response has been locked and scored.";
+        } else {
+          const correctOptionObj = options.find(o => o.isCorrect);
+          feedbackBox.className = "rounded-2xl p-5 border-2 bg-rose-50/90 border-rose-400 text-rose-950 transition-all";
+          document.getElementById('feedbackIcon').textContent = "❌";
+          document.getElementById('feedbackTitle').textContent = `Incorrect — Correct Answer: ${correctOptionObj.text}`;
+          document.getElementById('feedbackSubtitle').textContent = "Answer is locked (irreversible). Review the bilingual explanation below.";
+        }
+        document.getElementById('explanationEn').textContent = qObj.en;
+        document.getElementById('explanationAm').textContent = qObj.am;
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      // Navigation Button States
+      document.getElementById('prevBtn').disabled = index === 0;
+      document.getElementById('nextBtn').disabled = index === QUIZ_QUESTIONS.length - 1;
+      document.getElementById('nextBtnLabel').textContent = existingAnswer !== null ? "Next" : "Skip / Next";
+
+      updateProgressAndGrid();
+
+      if (shouldNarrate) {
+        speakCurrentQuestion();
+      }
+    }
+
+    // =========================================================================
+    // IRREVERSIBLE ANSWER SELECTION & INSTANT FEEDBACK
+    // =========================================================================
+    function selectAnswer(selectedOptIdx) {
+      // Prevent changing an already locked answer
+      if (userAnswers[currentIndex] !== null) return;
+
+      const options = questionOptionMaps[currentIndex];
+      const chosen = options[selectedOptIdx];
+      const correctOption = options.find(o => o.isCorrect);
+
+      userAnswers[currentIndex] = {
+        selectedIndex: selectedOptIdx,
+        isCorrect: chosen.isCorrect
+      };
+
+      renderQuestion(currentIndex, false);
+
+      // Narrate immediate feedback in British English
+      if (chosen.isCorrect) {
+        speakText(`Correct! Well done. ${QUIZ_QUESTIONS[currentIndex].en}`);
+      } else {
+        speakText(`Not quite. The correct answer is ${correctOption.text}. ${QUIZ_QUESTIONS[currentIndex].en}`);
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        renderQuestion(currentIndex - 1, true);
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < QUIZ_QUESTIONS.length - 1) {
+        renderQuestion(currentIndex + 1, true);
+      }
+    }
+
+    function jumpToNextUnanswered() {
+      // Search forward from currentIndex + 1
+      for (let i = currentIndex + 1; i < QUIZ_QUESTIONS.length; i++) {
+        if (userAnswers[i] === null) {
+          renderQuestion(i, true);
+          return;
+        }
+      }
+      // Wrap around from 0 to currentIndex
+      for (let i = 0; i < currentIndex; i++) {
+        if (userAnswers[i] === null) {
+          renderQuestion(i, true);
+          return;
+        }
+      }
+      showToast("All 111 questions have been answered! You can now submit your quiz.", "✅");
+    }
+
+    function jumpToSection(startIndexStr) {
+      const targetIdx = parseInt(startIndexStr, 10);
+      if (!isNaN(targetIdx) && targetIdx >= 0 && targetIdx < QUIZ_QUESTIONS.length) {
+        renderQuestion(targetIdx, true);
+      }
+    }
+
+    // =========================================================================
+    // SUBMISSION, GRADING & TEACHER DASHBOARD
+    // =========================================================================
+    function openSubmitConfirmModal() {
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const unansweredCount = QUIZ_QUESTIONS.length - answeredCount;
+      const msg = unansweredCount > 0
+        ? `You have answered ${answeredCount} out of 111 questions (${unansweredCount} unanswered). Unanswered items will be scored as 0. Are you sure you want to submit?`
+        : `Awesome! You have answered all 111 questions. Click "Yes, Submit Now" to view your final grade and notify your teacher.`;
+
+      document.getElementById('submitConfirmText').textContent = msg;
+      document.getElementById('submitConfirmModal').classList.remove('hidden');
+    }
+
+    function closeSubmitConfirmModal() {
+      document.getElementById('submitConfirmModal').classList.add('hidden');
+    }
+
+    function finalizeQuizSubmission() {
+      closeSubmitConfirmModal();
+      quizSubmitted = true;
+
+      let totalScore = 0;
+      userAnswers.forEach(a => {
+        if (a && a.isCorrect) totalScore++;
+      });
+
+      const percentage = Math.round((totalScore / QUIZ_QUESTIONS.length) * 100);
+      const incorrectOrBlank = QUIZ_QUESTIONS.length - totalScore;
+
+      let letterGrade = "F";
+      if (percentage >= 90) letterGrade = "A";
+      else if (percentage >= 80) letterGrade = "B";
+      else if (percentage >= 70) letterGrade = "C";
+      else if (percentage >= 60) letterGrade = "D";
+
+      // Populate Results UI
+      document.getElementById('resStudentName').textContent = studentInfo.name;
+      document.getElementById('resStudentId').textContent = studentInfo.id;
+      document.getElementById('resScore').textContent = totalScore;
+      document.getElementById('resPercent').textContent = `${percentage}%`;
+      document.getElementById('resGradeLetter').textContent = letterGrade;
+      document.getElementById('resIncorrect').textContent = incorrectOrBlank;
+
+      // Section Breakdown
+      const sections = [
+        { name: "A. Basic Concepts & Terminology", start: 0, end: 10 },
+        { name: "B. Similar Polygons", start: 10, end: 30 },
+        { name: "C. Similar Triangles", start: 30, end: 45 },
+        { name: "D. Tests for Similarity of Triangles", start: 45, end: 60 },
+        { name: "E. Proportional Sides & Applications", start: 60, end: 76 },
+        { name: "F. Perimeter & Area of Similar Triangles", start: 76, end: 96 },
+        { name: "G. Mixed Review & Mathematical Statements", start: 96, end: 111 }
+      ];
+
+      const breakdownContainer = document.getElementById('sectionBreakdownList');
+      breakdownContainer.innerHTML = '';
+
+      sections.forEach(sec => {
+        let secCorrect = 0;
+        const secTotal = sec.end - sec.start;
+        for (let i = sec.start; i < sec.end; i++) {
+          if (userAnswers[i] && userAnswers[i].isCorrect) secCorrect++;
+        }
+        const secPct = Math.round((secCorrect / secTotal) * 100);
+
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+            <span>${sec.name}</span>
+            <span>${secCorrect}/${secTotal} (${secPct}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full bg-indigo-600 rounded-full" style="width: ${secPct}%"></div>
+          </div>
+        `;
+        breakdownContainer.appendChild(row);
+      });
+
+      // Save record to Teacher Dashboard storage
+      saveResultToTeacherRecords({
+        name: studentInfo.name,
+        id: studentInfo.id,
+        section: studentInfo.section,
+        score: totalScore,
+        total: QUIZ_QUESTIONS.length,
+        percentage,
+        grade: letterGrade,
+        timestamp: new Date().toLocaleString()
+      });
+
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.remove('hidden');
+
+      speakText(`Assessment submitted! ${studentInfo.name}, you scored ${totalScore} out of 111, which is ${percentage} percent. You can now email your score report to your teacher.`);
+    }
+
+    function reviewQuizAnswers() {
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      renderQuestion(0, false);
+    }
+
+    // =========================================================================
+    // EMAIL SUBMISSION TO mesayferedegn2@gmail.com & CLIPBOARD
+    // =========================================================================
+    function buildReportText() {
+      let totalScore = userAnswers.filter(a => a && a.isCorrect).length;
+      const percentage = Math.round((totalScore / QUIZ_QUESTIONS.length) * 100);
+      return [
+        "GRADE 8 MATHEMATICS UNIT 4: SIMILARITY OF FIGURES - OFFICIAL SCORE REPORT",
+        "======================================================================",
+        `Student Full Name : ${studentInfo.name}`,
+        `Student ID Number : ${studentInfo.id}`,
+        `Grade / Section   : ${studentInfo.section}`,
+        `Final Score       : ${totalScore} / 111 (${percentage}%)`,
+        `Date & Time       : ${new Date().toLocaleString()}`,
+        "======================================================================",
+        "Submitted via Interactive Grade 8 Mathematics Unit 4 Assessment System."
+      ].join("\n");
+    }
+
+    function sendScoreViaEmail() {
+      const teacherEmail = "mesayferedegn2@gmail.com";
+      const totalScore = userAnswers.filter(a => a && a.isCorrect).length;
+      const percentage = Math.round((totalScore / QUIZ_QUESTIONS.length) * 100);
+
+      const subject = encodeURIComponent(`Grade 8 Math Unit 4 Quiz Score - ${studentInfo.name} (ID: ${studentInfo.id}) - ${totalScore}/111`);
+      const body = encodeURIComponent(buildReportText());
+
+      window.location.href = `mailto:${teacherEmail}?subject=${subject}&body=${body}`;
+      showToast("Opening your email client to send score to mesayferedegn2@gmail.com", "✉️");
+    }
+
+    function copyResultSummary() {
+      const text = buildReportText();
+      const tempTextArea = document.createElement("textarea");
+      tempTextArea.value = text;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Score report copied to clipboard!", "📋");
+      } catch (err) {
+        showToast("Unable to copy automatically. Please select and copy manually.", "⚠️");
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    // =========================================================================
+    // TEACHER NOTIFICATION & RESULTS DASHBOARD (LocalStorage Persistence)
+    // =========================================================================
+    const STORAGE_KEY = "g8_math_unit4_teacher_records_v1";
+
+    function getTeacherRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveResultToTeacherRecords(record) {
+      try {
+        const records = getTeacherRecords();
+        // Avoid duplicate identical submission from same ID within same session
+        const existingIdx = records.findIndex(r => r.id === record.id && r.name === record.name);
+        if (existingIdx >= 0) {
+          records[existingIdx] = record;
+        } else {
+          records.unshift(record);
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        console.warn("LocalStorage save failed:", e);
+      }
+    }
+
+    function openTeacherDashboard() {
+      const records = getTeacherRecords();
+      const tbody = document.getElementById('teacherTableBody');
+      tbody.innerHTML = '';
+
+      document.getElementById('tdTotalStudents').textContent = records.length;
+
+      if (records.length === 0) {
+        document.getElementById('tdClassAverage').textContent = "0%";
+        document.getElementById('tdHighestScore').textContent = "0 / 111";
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 text-center text-slate-500 text-sm">
+              No student submissions recorded yet. Complete and submit the quiz to populate student results here.
+            </td>
+          </tr>
+        `;
+      } else {
+        const avgPct = Math.round(records.reduce((acc, r) => acc + r.percentage, 0) / records.length);
+        const maxScore = Math.max(...records.map(r => r.score));
+        document.getElementById('tdClassAverage').textContent = `${avgPct}%`;
+        document.getElementById('tdHighestScore').textContent = `${maxScore} / 111`;
+
+        records.forEach(rec => {
+          const tr = document.createElement('tr');
+          tr.className = "hover:bg-slate-50 transition";
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-bold text-slate-900">${rec.name}</td>
+            <td class="py-3 px-4 font-mono text-xs text-slate-700">${rec.id}</td>
+            <td class="py-3 px-4 text-slate-600">${rec.section || 'Grade 8'}</td>
+            <td class="py-3 px-4 font-extrabold text-indigo-700">${rec.score} / ${rec.total}</td>
+            <td class="py-3 px-4">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${rec.percentage >= 70 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${rec.percentage}% (${rec.grade})
+              </span>
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-500">${rec.timestamp}</td>
+            <td class="py-3 px-4 text-right">
+              <button onclick="emailSingleRecord('${rec.name.replace(/'/g, "\\'")}', '${rec.id.replace(/'/g, "\\'")}', ${rec.score}, ${rec.percentage})"
+                class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition">
+                Email
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('teacherDashboardModal').classList.remove('hidden');
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById('teacherDashboardModal').classList.add('hidden');
+    }
+
+    function emailSingleRecord(name, id, score, pct) {
+      const subject = encodeURIComponent(`Grade 8 Math Unit 4 Score: ${name} (ID: ${id})`);
+      const body = encodeURIComponent(`Student Name: ${name}\nStudent ID: ${id}\nScore: ${score} / 111 (${pct}%)\nAssessment: Grade 8 Mathematics Unit 4 - Similarity of Figures`);
+      window.location.href = `mailto:mesayferedegn2@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function emailAllDashboardRecords() {
+      const records = getTeacherRecords();
+      if (records.length === 0) {
+        showToast("No student records available to email.", "⚠️");
+        return;
+      }
+      const lines = records.map((r, i) => `${i + 1}. ${r.name} (ID: ${r.id}) - ${r.score}/111 (${r.percentage}%) - ${r.timestamp}`);
+      const subject = encodeURIComponent(`Grade 8 Math Unit 4 Class Results Summary (${records.length} Students)`);
+      const body = encodeURIComponent(`GRADE 8 MATHEMATICS UNIT 4: CLASS RESULTS SUMMARY\n\n${lines.join("\n")}`);
+      window.location.href = `mailto:mesayferedegn2@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function exportAllResultsCSV() {
+      const records = getTeacherRecords();
+      if (records.length === 0) {
+        showToast("No records to download yet.", "⚠️");
+        return;
+      }
+      const header = "Student Name,ID Number,Section,Score,Total,Percentage,Grade,Timestamp\n";
+      const rows = records.map(r =>
+        `"${r.name}","${r.id}","${r.section}",${r.score},${r.total},${r.percentage}%,${r.grade},"${r.timestamp}"`
+      ).join("\n");
+
+      const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Grade8_Math_Unit4_Results.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV report downloaded!", "⬇️");
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION HELPER
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(msg, icon = "ℹ️") {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 4000);
+    }
+
+    // Initialize voices on page load
+    window.onload = function () {
+      initVoices();
+    };
+  </script>
+</body>
+</html>
